@@ -1,5 +1,9 @@
 use regex::Regex;
 
+pub trait MatcherTrait {
+    fn execute(&self, line: &str) -> bool;
+}
+
 #[derive(Clone)]
 pub struct ExtendedRegexpMatcher {
     pattern: Regex,
@@ -17,9 +21,6 @@ impl MatcherTrait for ExtendedRegexpMatcher {
     }
 }
 
-pub trait MatcherTrait {
-    fn execute(&self, line: &str) -> bool;
-}
 #[derive(Clone)]
 pub struct FixedStringsMatcher {
     pattern: String,
